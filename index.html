@@ -426,7 +426,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><h3>Limiti per questo paziente</h3><ul class="lista" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonte.</strong> Delgado V, Ajmone Marsan N, de Waha S, et al. 2023 ESC Guidelines for the management of endocarditis. <em>Eur Heart J</em> 2023;44:3948–4042, doi:10.1093/eurheartj/ehad193, con i Supplementary data — due fasi della terapia (Fig. 8, p. 3976, e principi alla p. 3976), § 7.13 (pp. 3985–3987), Fig. 9 (p. 3986), Rec. Table 11 (p. 3987), TOE prima del cambio (Rec. Table 5, p. 3969), regimi brevi della destra (p. 3979); Tab. S8 (p. 11) e Tab. S9 (p. 12) del supplementare. Il PDF letto contiene le tre correzioni pubblicate. <strong>Schede tecniche</strong>, lette il 10/10/2026 e citate per principio attivo: amoxicillina per bocca (AIFA, rev. 17/10/2026, riletta il 24/10/2026: rene invariato); dicloxacillina (Fimea, Finlandia, 24/06/2008); rifampicina (AIFA, 01/07/2026); acido fusidico (MHRA, Regno Unito, 13/07/2023); moxifloxacina (AIFA, 17/04/2026); linezolid (AIFA, 05/06/2026); dalbavancina (EMA, 20/11/2025); cotrimossazolo (AIFA, rev. novembre 2025); clindamicina (AIFA, 16/04/2026); le età minime e i tetti del bambino riletti il 23/10/2026. POET II dalla scheda del capitolo («Dopo il 2023»). Decisioni del medico del 23/10/2026 sul cotrimossazolo, sull'MRSA e sul bambino, e del 24/10/2026 sulla via orale sotto i 18 anni. Ogni numero mostrato porta la sua fonte.<br><br>
+  <strong>Fonte.</strong> Delgado V, Ajmone Marsan N, de Waha S, et al. 2023 ESC Guidelines for the management of endocarditis. <em>Eur Heart J</em> 2023;44:3948–4042, doi:10.1093/eurheartj/ehad193, con i Supplementary data — due fasi della terapia (Fig. 8, p. 3976, e principi alla p. 3976), § 7.13 (pp. 3985–3987), Fig. 9 (p. 3986), Rec. Table 11 (p. 3987), TOE prima del cambio (Rec. Table 5, p. 3969), regimi brevi della destra (p. 3979); Tab. S8 (p. 11) e Tab. S9 (p. 12) del supplementare. Il PDF letto contiene le tre correzioni pubblicate. <strong>Schede tecniche</strong>, lette il 10/10/2026 e citate per principio attivo: amoxicillina per bocca (AIFA, rev. 17/10/2026, riletta il 24/10/2026: rene invariato); dicloxacillina (Fimea, Finlandia, 24/06/2008); rifampicina (AIFA, 01/07/2026); acido fusidico (MHRA, Regno Unito, 13/07/2023); moxifloxacina (AIFA, 17/04/2026); linezolid (AIFA, 05/06/2026); dalbavancina (EMA, 20/11/2025); cotrimossazolo (AIFA, rev. novembre 2025); clindamicina (AIFA, 16/04/2026); le età minime e i tetti del bambino riletti il 23/10/2026. POET II dalla scheda del capitolo («Dopo il 2023»). Decisioni del medico del 23/10/2026 sul cotrimossazolo, sull'MRSA e sul bambino, e del 24/10/2026 sulla via orale sotto i 18 anni. <strong>Fluorochinoloni e aneurisma dell'aorta</strong>: Mazzolai L, Teixido-Tura G, Lanzi S, et al. 2024 ESC Guidelines for the management of peripheral arterial and aortic diseases. <em>Eur Heart J</em> 2024;45:3538–3700, Rec. Table 37, p. 3609. Ogni numero mostrato porta la sua fonte.<br><br>
   Strumento personale di studio e consultazione: <strong>non sostituisce l'Endocarditis Team né l'infettivologo</strong>, che decidono il passaggio e il regime, <strong>né la scheda tecnica del farmaco</strong>. Calcola la clearance di Cockcroft-Gault nell'adulto e confronta le dosi della fonte con le schede. Non salva i dati e non li invia in rete.
 </div>
 </div>
@@ -813,6 +813,11 @@ html.js.motore-ko #nomotore{display:block}
   function st(id, sez) { var c = SCHEDA[id]; return ' <span class="pg">scheda tecnica di ' + c[0] + ", § " + sez + ", " + c[1] + ", " + c[2] + "</span>"; }
   function corPill(c, l) { var k = { "I":"c1", "IIa":"c2a", "IIb":"c2b", "III":"c3" }[c]; return '<span class="cor ' + k + '">' + c + "</span>" + (l ? ' <span class="cor ' + k + '" style="opacity:.85">' + l + "</span>" : ""); }
   function nota(g, t) { return '<div class="nota ' + (g || "") + '">' + t + "</div>"; }
+  // ESC 2024 arteriopatie e aorta, Rec. Table 37, p. 3609 (IIb B): avviso
+  // accanto a ogni fluorochinolone (decisione del medico, 23/12/2026).
+  function avAorta() {
+    return nota("", "<b>Aneurisma dell'aorta</b>, toracica o addominale: in genere <b>sconsigliata</b>; può essere considerata solo con un'indicazione clinica forte e nessuna alternativa ragionevole " + corPill("IIb", "B") + pgs("ESC 2024 arteriopatie e aorta, Rec. Table 37, p. 3609") + ".");
+  }
   function chip(k, t) { return '<span class="cat ' + k + '">' + t + "</span>"; }
   function passo(ico, t, cls) { return '<div class="passo' + (cls ? " " + cls : "") + '"><span class="ico">' + ico + '</span><span class="tx">' + t + "</span></div>"; }
   function dv() { return ' <span class="dv">DA VERIFICARE</span>'; }
@@ -1043,6 +1048,7 @@ html.js.motore-ko #nomotore{display:block}
         hs += '<div class="farm" style="border-top:none;padding-top:0">' + dl + "</div>";
         hs += riga(r2, fid);
         hs += '<div class="sm">' + NOTE[fid] + "</div>";
+        if (fid === "moxi" && r2.stato !== "ped") hs += avAorta();
         if (fid === "lin" && t.os && t.os[1] > SOGLIE.linMax) hs += nota("", "La fase per bocca può arrivare a <b>" + t.os[1] + " giorni</b>: oltre i 28 della scheda" + st("lin", "4.2") + ".");
         if (fid === "moxi" && t.os && t.os[1] > SOGLIE.moxiMax) hs += nota("", "La fase per bocca può arrivare a <b>" + t.os[1] + " giorni</b>: oltre i 14 studiati" + st("moxi", "4.2") + ".");
         // p. 3976 (v): rifampicina SOLO nelle infezioni da corpo estraneo: su
